@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
-import { ShoppingBag, Menu, X } from 'lucide-react';
-import { useCart } from '@/hooks/useCart';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { totalItems, openCart } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,21 +52,6 @@ export default function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-4">
-            {/* Cart Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="relative hover:bg-pale-blush/50 transition-colors duration-300"
-              onClick={openCart}
-            >
-              <ShoppingBag className="h-5 w-5 text-dark-brown" />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-coral text-white text-xs font-medium rounded-full flex items-center justify-center animate-scale-in">
-                  {totalItems}
-                </span>
-              )}
-            </Button>
-
             {/* Mobile Menu Button */}
             <Button
               variant="ghost"

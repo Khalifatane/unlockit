@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ShoppingBag, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/hooks/useCart';
 import { products } from '@/data/products';
 import type { Product } from '@/types';
 
@@ -11,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const { addToCart } = useCart();
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
@@ -68,16 +66,6 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           <Heart className="h-5 w-5 text-coral" />
         </Button>
 
-        {/* Quick add button */}
-        <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
-          <Button
-            onClick={() => addToCart(product)}
-            className="w-full bg-coral hover:bg-coral/90 text-white rounded-full py-6 font-medium transition-all duration-300"
-          >
-            <ShoppingBag className="h-5 w-5 mr-2" />
-            Réserver
-          </Button>
-        </div>
       </div>
 
       {/* Content */}
